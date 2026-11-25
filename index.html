@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything and Stuff | Auctions</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #202638;
+}
+
+header {
+    background: #17243b;
+    color: white;
+    padding: 25px 5%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p { color: #d4dbea; }
+
+nav {
+    background: #263752;
+    padding: 16px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.search {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search button, .shop-button {
+    background: #d9a441;
+    border: 0;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    background: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h2 { font-size: 34px; }
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-top: 35px;
+}
+
+.categories, .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.category, .product {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.category { text-align: center; }
+
+.product h3 { margin-top: 0; }
+
+.product p { color: #626b7c; }
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+footer {
+    background: #17243b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+</style>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://qulasohtewjaqfixjbcd.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1DZVaNMd_rb2wwVJcBPRFw__kCJfm22';
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log('Supabase is connected!');
+</script>
+</head>
+
+<body>
+
+<header>
+    <h1>EVERYTHING AND STUFF</h1>
+    <p>Auctions Coming Soon</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#auctions">All Auctions</a>
+    <a href="#cards">Trading Cards</a>
+    <a href="#collectibles">Collectibles</a>
+    <a href="#buy-now">Buy It Now</a>
+    <a href="#account">My Account</a>
+</nav>
+
+<div class="search">
+    <input type="search" placeholder="Search Everything and Stuff...">
+    <button onclick="alert('Search will be connected soon!')">Search</button>
+</div>
+
+<section class="hero" id="home">
+    <h2>Welcome to Everything and Stuff!</h2>
+    <p>Discover auctions, trading cards, collectibles, electronics and much more.</p>
+    <button class="shop-button" onclick="location.href='#auctions'">
+        Explore Auctions
+    </button>
+</section>
+
+<main>
+<h2>Auctions Coming Soon</h2>
+    <h2 class="section-title">Shop Our Categories</h2>
+
+    <div class="categories">
+        <div class="category">
+            <h3>Trading Cards</h3>
+            <p>Sports cards, Pokémon and more.</p>
+        </div>
+
+        <div class="category">
+            <h3>Collectibles</h3>
+            <p>Unique finds and collectibles.</p>
+        </div>
+
+        <div class="category">
+            <h3>Electronics</h3>
+            <p>Electronics and gadgets.</p>
+        </div>
+
+        <div class="category">
+            <h3>Home & More</h3>
+            <p>Useful items and everyday finds.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="auctions">Featured Auctions</h2>
+
+    <div class="products">
+        <div class="product">
+            <h3>Coming Soon</h3>
+            <p>Our first auction item will appear here.</p>
+            <p class="price">Starting bid: TBD</p>
+        </div>
+
+        <div class="product">
+            <h3>Coming Soon</h3>
+            <p>New items will be added soon.</p>
+            <p class="price">Starting bid: TBD</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="cards">Trading Card Auctions</h2>
+
+    <div class="products">
+        <div class="product">
+            <h3>Sports Cards</h3>
+            <p>Baseball, basketball, football and more.</p>
+            <p class="price">Coming Soon</p>
+        </div>
+
+        <div class="product">
+            <h3>Pokémon Cards</h3>
+            <p>Individual cards and collections.</p>
+            <p class="price">Coming Soon</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="collectibles">Collectibles</h2>
+
+    <div class="products">
+        <div class="product">
+            <h3>Collectibles</h3>
+            <p>Interesting and unique finds.</p>
+            <p class="price">Coming Soon</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="buy-now">Buy It Now</h2>
+
+    <div class="products">
+        <div class="product">
+            <h3>Fixed-Price Items</h3>
+            <p>Items available for immediate purchase.</p>
+            <p class="price">Coming Soon</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="account">My Account</h2>
+
+    <div class="product">
+        <p>Buyer registration and login will be added in a later step.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Everything and Stuff. All rights reserved.</p>
+    <p>Buyer pays calculated shipping.</p>
+
+<button id="sign-in" type="button">Sign In</button>
+
+</footer>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://qulasohtewjaqfixjbcd.supabase.co';
+
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1DZVaNMd_rb2wwVJcBPRFw__kCJfm22';
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  function showMessage(message, isError = false) {
+    const messageBox = document.getElementById('auth-message');
+
+    if (messageBox) {
+      messageBox.textContent = message;
+      messageBox.style.color = isError ? '#a12626' : '#263752';
+    }
+  }
+
+  async function refreshAuth() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    const session = data.session;
+    const status = document.getElementById('account-status');
+    const signOutButton = document.getElementById('sign-out');
+
+    if (status) {
+      status.textContent = session
+        ? `Signed in as ${session.user.email}`
+        : 'You are not signed in.';
+    }
+
+    if (signOutButton) {
+      signOutButton.hidden = !session;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+
+    const signInButton = document.getElementById('sign-in');
+    const registerButton = document.getElementById('register');
+    const signOutButton = document.getElementById('sign-out');
+    const searchButton = document.getElementById('search-button');
+
+    if (signInButton) {
+      signInButton.addEventListener('click', async () => {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+          showMessage('Enter your email and password.', true);
+          return;
+        }
+
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) {
+          showMessage(error.message, true);
+        } else {
+          showMessage('You are signed in!');
+        }
+
+        await refreshAuth();
+      });
+    }
+
+    if (registerButton) {
+      registerButton.addEventListener('click', async () => {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+          showMessage('Enter your email and choose a password.', true);
+          return;
+        }
+
+        if (password.length < 6) {
+          showMessage('Your password must be at least 6 characters.', true);
+          return;
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password
+        });
+
+        if (error) {
+          showMessage(error.message, true);
+        } else if (data.session) {
+          showMessage('Your account was created successfully!');
+        } else {
+          showMessage('Check your email for a confirmation link.');
+        }
+
+        await refreshAuth();
+      });
+    }
+
+    if (signOutButton) {
+      signOutButton.addEventListener('click', async () => {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+          showMessage(error.message, true);
+        } else {
+          showMessage('You have signed out.');
+        }
+
+        await refreshAuth();
+      });
+    }
+
+    if (searchButton) {
+      searchButton.addEventListener('click', () => {
+        const searchBox = document.getElementById('site-search');
+        const term = searchBox ? searchBox.value.trim() : '';
+
+        showMessage(
+          term
+            ? `Search for "${term}" will work when listings are connected.`
+            : 'Enter something to search for.'
+        );
+      });
+    }
+
+    await refreshAuth();
+
+    supabase.auth.onAuthStateChange(() => {
+      refreshAuth();
+    });
+
+    console.log('Supabase connection initialized.');
+  });
+</script>
+
+</body>
+</html>
+18<template>
+19  <ul>
+20    <li v-for="todo in todos" :key="todo.id">{{ todo.name }}</li>
+21  </ul>
+22</template>
+<

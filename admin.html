@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard | Everything and Stuff</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f3f7;
+    color: #202638;
+}
+
+header {
+    background: #17243b;
+    color: white;
+    padding: 25px;
+}
+
+header h1 { margin: 0; }
+
+header p { color: #d4dbea; }
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h2 { margin-top: 30px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.stat, .panel {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.stat h3 {
+    color: #687386;
+    font-size: 15px;
+}
+
+.stat p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd0da;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    background: #d9a441;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e2e5eb;
+}
+
+th { background: #e9edf3; }
+
+footer {
+    text-align: center;
+    background: #17243b;
+    color: white;
+    padding: 20px;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Seller Dashboard</h1>
+    <p>Everything and Stuff — Store Management</p>
+</header>
+
+<main>
+
+    <h2>Store Overview</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>Active Auctions</h3>
+            <p>0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Items for Sale</h3>
+            <p>0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Total Orders</h3>
+            <p>0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Pending Shipments</h3>
+            <p>0</p>
+        </div>
+    </div>
+
+    <h2>Add a New Product</h2>
+
+    <div class="panel">
+
+        <form id="productForm">
+
+            <label for="productName">Product Name</label>
+            <input id="productName" type="text" placeholder="Enter product name" required>
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Choose a category</option>
+                <option>Trading Cards</option>
+                <option>Collectibles</option>
+                <option>Electronics</option>
+                <option>Home & More</option>
+                <option>Other</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea id="description" placeholder="Describe your item"></textarea>
+
+            <label for="saleType">Sale Type</label>
+            <select id="saleType" required>
+                <option value="Auction">Auction</option>
+                <option value="Buy It Now">Buy It Now</option>
+            </select>
+
+            <label for="price">Starting Bid or Buy It Now Price ($)</label>
+            <input id="price" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+            <label for="quantity">Quantity</label>
+            <input id="quantity" type="number" min="1" value="1" required>
+
+            <label for="photo">Product Photo</label>
+            <input id="photo" type="file" accept="image/*">
+
+            <button type="submit">Add Product</button>
+
+        </form>
+
+    </div>
+
+    <h2>Your Product Listings</h2>
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Sale Type</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody id="productList">
+                <tr>
+                    <td colspan="4">No products added yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    <p>Everything and Stuff — Private Seller Area</p>
+</footer>
+
+<script>
+const productForm = document.getElementById("productForm");
+const productList = document.getElementById("productList");
+
+productForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("productName").value;
+    const category = document.getElementById("category").value;
+    const saleType = document.getElementById("saleType").value;
+    const price = Number(document.getElementById("price").value);
+
+    if (!Number.isFinite(price) || price <= 0) {
+        alert("Please enter a valid price.");
+        return;
+    }
+
+    if (productList.querySelector("td[colspan]")) {
+        productList.innerHTML = "";
+    }
+
+    const row = document.createElement("tr");
+
+    [name, category, saleType, "$" + price.toFixed(2)].forEach(function(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    productList.appendChild(row);
+
+    productForm.reset();
+    alert("Product added to this page!");
+});
+</script>
+
+</body>
+</html>

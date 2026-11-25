@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Everything and Stuff — auctions, trading cards, collectibles, electronics and more.">
+
+  <title>Everything and Stuff | Auctions & Collectibles</title>
+
+  <style>
+    :root {
+      --navy: #17243b;
+      --navy2: #263752;
+      --gold: #d9a441;
+      --ink: #202638;
+      --muted: #626b7c;
+      --paper: #f3f5f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 25px 5%;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 34px);
+    }
+
+    header p {
+      color: #d4dbea;
+      margin-bottom: 0;
+    }
+
+    nav {
+      background: var(--navy2);
+      padding: 15px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #f3ce7d;
+    }
+
+    .search {
+      background: white;
+      padding: 18px 5%;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button, .shop-button {
+      background: var(--gold);
+      color: var(--navy);
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(.96);
+    }
+
+    .hero {
+      background: white;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .hero h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      margin-top: 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      margin-top: 38px;
+    }
+
+    .categories, .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .category, .product, .account-panel {
+      background: white;
+      padding: 22px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    .category {
+      text-align: center;
+    }
+
+    .product h3 {
+      margin-top: 0;
+    }
+
+    .product p, .muted {
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .account-panel {
+      max-width: 560px;
+    }
+
+    .account-panel label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+    }
+
+    .account-panel input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd1da;
+      border-radius: 5px;
+    }
+
+    .account-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    #auth-message, #search-message {
+      min-height: 24px;
+      margin-top: 12px;
+      color: var(--navy2);
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 8px;
+    }
+
+    @media(max-width: 520px) {
+      .search {
+        flex-direction: column;
+      }
+
+      .search button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>EVERYTHING AND STUFF</h1>
+    <p>Auctions, trading cards, collectibles and more</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#auctions">All Auctions</a>
+    <a href="#cards">Trading Cards</a>
+    <a href="#collectibles">Collectibles</a>
+    <a href="#buy-now">Buy It Now</a>
+    <a href="#account">My Account</a>
+  </nav>
+
+  <div class="search">
+    <input
+      id="site-search"
+      type="search"
+      placeholder="Search Everything and Stuff..."
+      aria-label="Search">
+
+    <button id="search-button" type="button">
+      Search
+    </button>
+  </div>
+
+  <p id="search-message" role="status" aria-live="polite"></p>
+
+  <section class="hero" id="home">
+    <h2>Welcome to Everything and Stuff!</h2>
+
+    <p>
+      Discover auctions, trading cards, collectibles,
+      electronics and much more.
+    </p>
+
+    <button
+      class="shop-button"
+      type="button"
+      onclick="document.querySelector('#auctions').scrollIntoView({behavior:'smooth'})">
+
+      Explore Auctions
+
+    </button>
+  </section>
+
+  <main>
+
+    <h2>Auctions</h2>
+
+    <p class="muted">
+      New items will be listed here as the store is set up.
+    </p>
+
+    <h2 class="section-title">Shop Our Categories</h2>
+
+    <div class="categories">
+
+      <div class="category">
+        <h3>Trading Cards</h3>
+        <p>Sports cards, Pokémon, Magic: The Gathering and Yu-Gi-Oh!</p>
+      </div>
+
+      <div class="category">
+        <h3>Collectibles</h3>
+        <p>Unique finds and collectibles.</p>
+      </div>
+
+      <div class="category">
+        <h3>Electronics</h3>
+        <p>Electronics and gadgets.</p>
+      </div>
+
+      <div class="category">
+        <h3>Home & More</h3>
+        <p>Useful items and everyday finds.</p>
+      </div>
+
+    </div>
+
+    <h2 class="section-title" id="auctions">
+      Featured Auctions
+    </h2>
+
+    <div class="products">
+
+      <div class="product">
+        <h3>Coming Soon</h3>
+        <p>Our first auction item will appear here.</p>
+        <p class="price">Starting bid: TBD</p>
+      </div>
+
+      <div class="product">
+        <h3>Coming Soon</h3>
+        <p>More items will be added here.</p>
+        <p class="price">Starting bid: TBD</p>
+      </div>
+
+    </div>
+
+    <h2 class="section-title" id="cards">
+      Trading Card Auctions
+    </h2>
+
+    <div class="products">
+
+      <div class="product">
+        <h3>Sports Cards</h3>
+        <p>Baseball, basketball, football and more.</p>
+        <p class="price">Coming Soon</p>
+      </div>
+
+      <div class="product">
+        <h3>Pokémon & Trading Card Games</h3>
+        <p>Individual cards and collections.</p>
+        <p class="price">Coming Soon</p>
+      </div>
+
+    </div>
+
+    <h2 class="section-title" id="collectibles">
+      Collectibles
+    </h2>
+
+    <div class="products">
+      <div class="product">
+        <h3>Collectibles</h3>
+        <p>Interesting and unique finds.</p>
+        <p class="price">Coming Soon</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="buy-now">
+      Buy It Now
+    </h2>
+
+    <div class="products">
+      <div class="product">
+        <h3>Fixed-Price Items</h3>
+        <p>Items available for immediate purchase.</p>
+        <p class="price">Coming Soon</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="account">
+      My Account
+    </h2>
+
+    <section class="account-panel">
+
+      <p id="account-status" aria-live="polite">
+        Checking sign-in status...
+      </p>
+
+      <label for="email">Email address</label>
+
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com">
+
+      <label for="password">Password</label>
+
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="At least 6 characters">
+
+      <div class="account-actions">
+
+        <button id="sign-in" type="button">
+          Sign In
+        </button>
+
+        <button id="register" type="button">
+          Create Account
+        </button>
+
+        <button id="sign-out" type="button" hidden>
+          Sign Out
+        </button>
+
+      </div>
+
+      <p id="auth-message" role="status" aria-live="polite"></p>
+
+      <p class="muted">
+        Account creation may require email confirmation,
+        depending on your Supabase authentication settings.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Everything and Stuff. All rights reserved.</p>
+    <p>Buyer pays calculated shipping.</p>
+  </footer>
+
+  <script type="module">
+
+    import { createClient } from
+      'https://esm.sh/@supabase/supabase-js@2';
+
+    // Supabase connection
+
+    const SUPABASE_URL =
+      'https://qulasohtewjaqfixjbcd.supabase.co';
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      'sb_publishable_1DZVaNMd_rb2wwVJcBPRFw__kCJfm22';
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const byId = (id) => document.getElementById(id);
+
+    // Display messages
+
+    function showMessage(message, isError = false) {
+      const el = byId('auth-message');
+
+      if (el) {
+        el.textContent = message;
+        el.style.color = isError ? '#a12626' : '#263752';
+      }
+    }
+
+    // Update account status
+
+    async function refreshAuth() {
+
+      const { data, error } =
+        await supabase.auth.getSession();
+
+      if (error) {
+        showMessage(error.message, true);
+        return;
+      }
+
+      const session = data.session;
+
+      const status = byId('account-status');
+      const signOut = byId('sign-out');
+
+      if (status) {
+        status.textContent = session?.user?.email
+          ? `Signed in as ${session.user.email}`
+          : 'You are not signed in.';
+      }
+
+      if (signOut) {
+        signOut.hidden = !session;
+      }
+    }
+
+    // Set up buttons
+
+    window.addEventListener('DOMContentLoaded', async () => {
+
+      // SIGN IN
+
+      byId('sign-in').addEventListener('click', async () => {
+
+        const email = byId('email').value.trim();
+        const password = byId('password').value;
+
+        if (!email || !password) {
+          return showMessage(
+            'Enter your email and password.',
+            true
+          );
+        }
+
+        const { error } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) {
+          showMessage(error.message, true);
+        } else {
+          showMessage('You are signed in!');
+        }
+
+        await refreshAuth();
+
+      });
+
+      // CREATE ACCOUNT
+
+      byId('register').addEventListener('click', async () => {
+
+        const email = byId('email').value.trim();
+        const password = byId('password').value;
+
+        if (!email || !password) {
+          return showMessage(
+            'Enter your email and choose a password.',
+            true
+          );
+        }
+
+        if (password.length < 6) {
+          return showMessage(
+            'Use a password with at least 6 characters.',
+            true
+          );
+        }
+
+        const { data, error } =
+         await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: 'https://zealous-bonsai-f4tn3.ship.place/'
+  }
+});
+
+        if (error) {
+          showMessage(error.message, true);
+        } else if (data.session) {
+          showMessage(
+            'Your account is created and you are signed in!'
+          );
+        } else {
+          showMessage(
+            'Check your email for the confirmation link to finish creating your account.'
+          );
+        }
+
+        await refreshAuth();
+
+      });
+
+      // SIGN OUT
+
+      byId('sign-out').addEventListener('click', async () => {
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+          showMessage(error.message, true);
+        } else {
+          showMessage('You have signed out.');
+        }
+
+        await refreshAuth();
+
+      });
+
+      // SEARCH
+
+      byId('search-button').addEventListener('click', () => {
+
+        const term = byId('site-search').value.trim();
+
+        const message = byId('search-message');
+
+        message.textContent = term
+          ? `Search for "${term}" will work when listings are connected.`
+          : 'Enter something to search for.';
+
+      });
+
+      // CHECK CURRENT LOGIN
+
+      await refreshAuth();
+
+      // WATCH FOR LOGIN CHANGES
+
+      supabase.auth.onAuthStateChange((event, session) => {
+
+        const status = byId('account-status');
+        const signOut = byId('sign-out');
+
+        if (status) {
+          status.textContent = session?.user?.email
+            ? `Signed in as ${session.user.email}`
+            : 'You are not signed in.';
+        }
+
+        if (signOut) {
+          signOut.hidden = !session;
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

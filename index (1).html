@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="description" content="Everything and Stuff — auctions, trading cards, collectibles, electronics and more.">
-<script src="[https://identity.netlify.com/v1/netlify-identity-widget.js](https://identity.netlify.com/v1/netlify-identity-widget.js)"></script>  
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   <title>Everything and Stuff | Auctions & Collectibles</title>
 
@@ -149,27 +148,7 @@
       max-width: 560px;
     }
 
-    .account-panel label {
-      display: block;
-      margin: 12px 0 5px;
-      font-weight: bold;
-    }
-
-    .account-panel input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd1da;
-      border-radius: 5px;
-    }
-
-    .account-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    #auth-message, #search-message {
+    #search-message {
       min-height: 24px;
       margin-top: 12px;
       color: var(--navy2);
@@ -350,50 +329,7 @@
     </h2>
 
     <section class="account-panel">
-
-      <p id="account-status" aria-live="polite">
-        Checking sign-in status...
-      </p>
-
-      <label for="email">Email address</label>
-
-      <input
-        id="email"
-        type="email"
-        autocomplete="email"
-        placeholder="you@example.com">
-
-      <label for="password">Password</label>
-
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        placeholder="At least 6 characters">
-
-      <div class="account-actions">
-
-        <button id="sign-in" type="button">
-          Sign In
-        </button>
-
-        <button id="register" type="button">
-          Create Account
-        </button>
-
-        <button id="sign-out" type="button" hidden>
-          Sign Out
-        </button>
-
-      </div>
-
-      <p id="auth-message" role="status" aria-live="polite"></p>
-
-      <p class="muted">
-        Account creation may require email confirmation,
-        depending on your Supabase authentication settings.
-      </p>
-
+      <div data-netlify-identity-widget></div>
     </section>
 
   </main>
@@ -403,200 +339,15 @@
     <p>Buyer pays calculated shipping.</p>
   </footer>
 
-  <script type="module">
+  <script>
+    document.getElementById('search-button').addEventListener('click', () => {
+      const term = document.getElementById('site-search').value.trim();
+      const message = document.getElementById('search-message');
 
-    import { createClient } from
-      'https://esm.sh/@supabase/supabase-js@2';
-
-    // Supabase connection
-
-    const SUPABASE_URL =
-      'https://qulasohtewjaqfixjbcd.supabase.co';
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      'sb_publishable_1DZVaNMd_rb2wwVJcBPRFw__kCJfm22';
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-
-    const byId = (id) => document.getElementById(id);
-
-    // Display messages
-
-    function showMessage(message, isError = false) {
-      const el = byId('auth-message');
-
-      if (el) {
-        el.textContent = message;
-        el.style.color = isError ? '#a12626' : '#263752';
-      }
-    }
-
-    // Update account status
-
-    async function refreshAuth() {
-
-      const { data, error } =
-        await supabase.auth.getSession();
-
-      if (error) {
-        showMessage(error.message, true);
-        return;
-      }
-
-      const session = data.session;
-
-      const status = byId('account-status');
-      const signOut = byId('sign-out');
-
-      if (status) {
-        status.textContent = session?.user?.email
-          ? `Signed in as ${session.user.email}`
-          : 'You are not signed in.';
-      }
-
-      if (signOut) {
-        signOut.hidden = !session;
-      }
-    }
-
-    // Set up buttons
-
-    window.addEventListener('DOMContentLoaded', async () => {
-
-      // SIGN IN
-
-      byId('sign-in').addEventListener('click', async () => {
-
-        const email = byId('email').value.trim();
-        const password = byId('password').value;
-
-        if (!email || !password) {
-          return showMessage(
-            'Enter your email and password.',
-            true
-          );
-        }
-
-        const { error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password
-          });
-
-        if (error) {
-          showMessage(error.message, true);
-        } else {
-          showMessage('You are signed in!');
-        }
-
-        await refreshAuth();
-
-      });
-
-      // CREATE ACCOUNT
-
-      byId('register').addEventListener('click', async () => {
-
-        const email = byId('email').value.trim();
-        const password = byId('password').value;
-
-        if (!email || !password) {
-          return showMessage(
-            'Enter your email and choose a password.',
-            true
-          );
-        }
-
-        if (password.length < 6) {
-          return showMessage(
-            'Use a password with at least 6 characters.',
-            true
-          );
-        }
-
-        const { data, error } =
-         await supabase.auth.signUp({
-  email,
-  password,
-  options: {
-    emailRedirectTo: 'https://zealous-bonsai-f4tn3.ship.place/'
-  }
-});
-
-        if (error) {
-          showMessage(error.message, true);
-        } else if (data.session) {
-          showMessage(
-            'Your account is created and you are signed in!'
-          );
-        } else {
-          showMessage(
-            'Check your email for the confirmation link to finish creating your account.'
-          );
-        }
-
-        await refreshAuth();
-
-      });
-
-      // SIGN OUT
-
-      byId('sign-out').addEventListener('click', async () => {
-
-        const { error } = await supabase.auth.signOut();
-
-        if (error) {
-          showMessage(error.message, true);
-        } else {
-          showMessage('You have signed out.');
-        }
-
-        await refreshAuth();
-
-      });
-
-      // SEARCH
-
-      byId('search-button').addEventListener('click', () => {
-
-        const term = byId('site-search').value.trim();
-
-        const message = byId('search-message');
-
-        message.textContent = term
-          ? `Search for "${term}" will work when listings are connected.`
-          : 'Enter something to search for.';
-
-      });
-
-      // CHECK CURRENT LOGIN
-
-      await refreshAuth();
-
-      // WATCH FOR LOGIN CHANGES
-
-      supabase.auth.onAuthStateChange((event, session) => {
-
-        const status = byId('account-status');
-        const signOut = byId('sign-out');
-
-        if (status) {
-          status.textContent = session?.user?.email
-            ? `Signed in as ${session.user.email}`
-            : 'You are not signed in.';
-        }
-
-        if (signOut) {
-          signOut.hidden = !session;
-        }
-
-      });
-
+      message.textContent = term
+        ? `Search for "${term}" will work when listings are connected.`
+        : 'Enter something to search for.';
     });
-
   </script>
 
 </body>
